@@ -124,7 +124,7 @@ export const projects: Project[] = [
       "Evolución de un producto por fases",
     ],
     githubUrl: "https://github.com/Eracres/coci_hub",
-    demoUrl: "https://coci-hub.vercel.app",
+    demoUrl: "https://www.cocihub.com",
     image: "/images/projects/cocihub.svg",
     featured: true,
   },
