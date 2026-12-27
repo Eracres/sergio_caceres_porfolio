@@ -41,7 +41,7 @@ npm run typecheck
 npm run build
 ```
 
-GitHub Actions ejecuta estas comprobaciones en cada push y pull request.
+Ejecuta estas comprobaciones antes de abrir una pull request.
 
 ## Estructura
 
