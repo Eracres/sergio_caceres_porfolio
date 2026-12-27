@@ -21,7 +21,7 @@ export default function ProjectsPage() {
         </p>
       </section>
 
-      <section className="mt-4 grid gap-8 sm:grid-cols-2">
+      <section className="mt-4 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
         {sortedProjects.map((project) => (
           <ProjectCard key={project.slug} project={project} />
         ))}
