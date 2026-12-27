@@ -3,14 +3,14 @@ import { projects } from "@/data/projects";
 import { site } from "@/lib/site";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const staticRoutes = ["", "/projects", "/about", "/contact"].map((path) => ({
-    url: `${site.url}${path}`,
-    lastModified: new Date(),
-  }));
+  const staticRoutes = ["", "/projects", "/about", "/contact", "/stack"].map(
+    (path) => ({
+      url: `${site.url}${path}`,
+    })
+  );
 
-  const projectRoutes = projects.map((p) => ({
-    url: `${site.url}/projects/${p.slug}`,
-    lastModified: new Date(),
+  const projectRoutes = projects.map((project) => ({
+    url: `${site.url}/projects/${project.slug}`,
   }));
 
   return [...staticRoutes, ...projectRoutes];

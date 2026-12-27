@@ -3,14 +3,9 @@ import ProjectCard from "@/components/ProjectCard";
 import Container from "@/components/Container";
 
 export default function ProjectsPage() {
-
   const sortedProjects = [...projects].sort(
     (a, b) => Number(b.featured) - Number(a.featured)
   );
-
-  {sortedProjects.map((p) => (
-    <ProjectCard key={p.slug} project={p} />
-  ))}
 
   return (
     <Container>
@@ -27,7 +22,7 @@ export default function ProjectsPage() {
       </section>
 
       <section className="mt-4 grid gap-8 sm:grid-cols-2">
-        {projects.map((project) => (
+        {sortedProjects.map((project) => (
           <ProjectCard key={project.slug} project={project} />
         ))}
       </section>

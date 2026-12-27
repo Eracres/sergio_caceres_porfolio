@@ -42,10 +42,9 @@ export const projects: Project[] = [
     ],
     githubUrl: "https://github.com/Eracres/nextjs-task-manager",
     demoUrl: "https://nextjs-task-manager-eight.vercel.app/",
-    image: "/projects/task-manager.png",
-    featured: false,
+    image: "/images/projects/task-manager.png",
+    featured: true,
   },
-
   {
     slug: "movie-finder",
     title: "Movie Finder",
@@ -53,13 +52,7 @@ export const projects: Project[] = [
       "Aplicación para buscar películas y series usando la API de TMDB, con interfaz moderna, filtros por tipo y resultados dinámicos.",
     longDescription:
       "Movie Finder es una aplicación desarrollada con Angular que consume la API de TMDB para buscar tanto películas como series. Incluye búsqueda avanzada por tipo (películas, series o ambos), normalización de datos entre distintos endpoints, interfaz moderna y responsive, navegación a páginas de detalle, sistema de favoritos y persistencia del estado de búsqueda.",
-    technologies: [
-      "Angular",
-      "TypeScript",
-      "SCSS",
-      "TMDB API",
-      "RxJS",
-    ],
+    technologies: ["Angular", "TypeScript", "SCSS", "TMDB API", "RxJS"],
     features: [
       "Búsqueda de películas y series",
       "Selector de tipo: Películas, Series o Todo",
@@ -94,26 +87,45 @@ export const projects: Project[] = [
     image: "/images/projects/movie-finder.png",
     featured: false,
   },
-
   {
     slug: "cocihub",
     title: "CociHub",
     description:
       "Plataforma web para descubrir, crear y compartir recetas, desarrollada como aplicación fullstack.",
     longDescription:
-      "CociHub es una plataforma gastronómica fullstack orientada a la creación, descubrimiento y gestión de recetas. El proyecto combina una interfaz moderna con autenticación, persistencia de datos y funcionalidades sociales, y continúa actualmente en desarrollo con nuevas características.",
-
-    technologies: [],
-
-    features: [],
-
-    challenges: [],
-
-    learnings: [],
-
+      "CociHub es una plataforma gastronómica fullstack orientada a la creación, descubrimiento y gestión de recetas. Combina una interfaz moderna con autenticación, persistencia de datos e interacciones sociales como comentarios, fotos, reacciones y valoraciones, con moderación para administradores.",
+    technologies: [
+      "Next.js",
+      "TypeScript",
+      "Tailwind CSS",
+      "Supabase",
+      "React Hook Form",
+      "Zod",
+    ],
+    features: [
+      "Descubrimiento y publicación de recetas",
+      "Autenticación de usuarios",
+      "Comentarios en recetas",
+      "Fotos y reacciones con emojis",
+      "Valoraciones de recetas",
+      "Moderación para administradores",
+      "Perfiles y funcionalidades de comunidad en desarrollo",
+    ],
+    challenges: [
+      "Modelar recetas, usuarios e interacciones sociales",
+      "Gestionar autenticación y permisos de moderación",
+      "Validar formularios complejos de creación de recetas",
+      "Mantener una experiencia responsive con contenido generado por usuarios",
+    ],
+    learnings: [
+      "Desarrollo fullstack con Next.js y Supabase",
+      "Validación de formularios con React Hook Form y Zod",
+      "Diseño de funcionalidades sociales y moderación",
+      "Evolución de un producto por fases",
+    ],
     githubUrl: "https://github.com/Eracres/coci_hub",
-    demoUrl: "",
-    image: "/images/projects/cocihub.png",
+    demoUrl: "https://coci-hub.vercel.app",
+    image: "/images/projects/cocihub.svg",
     featured: true,
   },
 ];

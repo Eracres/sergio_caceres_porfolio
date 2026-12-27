@@ -2,12 +2,25 @@
 
 import { useState } from "react";
 import Container from "@/components/Container";
+import CopyEmailButton from "@/components/CopyEmailButton";
+import { site } from "@/lib/site";
 import { FaGithub, FaLinkedin, FaEnvelope } from "react-icons/fa";
 import { motion } from "framer-motion";
 import type { Variants } from "framer-motion";
 
 const FORM_ENDPOINT = "https://formspree.io/f/maqpnvzg";
-const EMAIL = "shark2150388@gmail.com";
+
+const cardVariants: Variants = {
+  hidden: { opacity: 0, y: 30 },
+  visible: {
+    opacity: 1,
+    y: 0,
+    transition: {
+      duration: 0.5,
+      ease: "easeOut",
+    },
+  },
+};
 
 export default function ContactPage() {
   const [status, setStatus] = useState<"idle" | "loading" | "success" | "error">("idle");
@@ -39,18 +52,6 @@ export default function ContactPage() {
     }
   }
 
-  const cardVariants: Variants = {
-    hidden: { opacity: 0, y: 30 },
-    visible: {
-      opacity: 1,
-      y: 0,
-      transition: {
-        duration: 0.5,
-        ease: "easeOut",
-      },
-    },
-  };
-
   return (
     <Container>
       <section className="py-10">
@@ -69,6 +70,15 @@ export default function ContactPage() {
           onSubmit={handleSubmit}
           className="rounded-2xl border border-white/10 bg-white/5 p-6"
         >
+          <input
+            type="text"
+            name="_gotcha"
+            className="hidden"
+            tabIndex={-1}
+            autoComplete="off"
+            aria-hidden="true"
+          />
+
           <div className="grid gap-6 sm:grid-cols-2">
             <div>
               <label htmlFor="name" className="mb-2 block text-sm text-white/80">
@@ -78,8 +88,9 @@ export default function ContactPage() {
                 id="name"
                 name="name"
                 type="text"
+                autoComplete="name"
                 required
-                className="w-full rounded-lg border border-white/10 bg-black/40 px-4 py-3 text-white outline-none transition focus:border-purple-500"
+                className="w-full rounded-lg border border-white/10 bg-black/40 px-4 py-3 text-white outline-none transition focus:border-purple-500 focus:ring-2 focus:ring-purple-500/30"
                 placeholder="Tu nombre"
               />
             </div>
@@ -92,8 +103,9 @@ export default function ContactPage() {
                 id="email"
                 name="email"
                 type="email"
+                autoComplete="email"
                 required
-                className="w-full rounded-lg border border-white/10 bg-black/40 px-4 py-3 text-white outline-none transition focus:border-purple-500"
+                className="w-full rounded-lg border border-white/10 bg-black/40 px-4 py-3 text-white outline-none transition focus:border-purple-500 focus:ring-2 focus:ring-purple-500/30"
                 placeholder="tu@email.com"
               />
             </div>
@@ -107,7 +119,8 @@ export default function ContactPage() {
               id="company"
               name="company"
               type="text"
-              className="w-full rounded-lg border border-white/10 bg-black/40 px-4 py-3 text-white outline-none transition focus:border-purple-500"
+              autoComplete="organization"
+              className="w-full rounded-lg border border-white/10 bg-black/40 px-4 py-3 text-white outline-none transition focus:border-purple-500 focus:ring-2 focus:ring-purple-500/30"
               placeholder="Nombre de la empresa (opcional)"
             />
           </div>
@@ -121,12 +134,12 @@ export default function ContactPage() {
               name="message"
               required
               rows={6}
-              className="w-full rounded-lg border border-white/10 bg-black/40 px-4 py-3 text-white outline-none transition focus:border-purple-500"
+              className="w-full rounded-lg border border-white/10 bg-black/40 px-4 py-3 text-white outline-none transition focus:border-purple-500 focus:ring-2 focus:ring-purple-500/30"
               placeholder="Cuéntame en qué puedo ayudarte..."
             />
           </div>
 
-          <div className="mt-6 flex items-center gap-4">
+          <div className="mt-6 flex flex-wrap items-center gap-4">
             <button
               type="submit"
               disabled={status === "loading"}
@@ -135,23 +148,23 @@ export default function ContactPage() {
               {status === "loading" ? "Enviando..." : "Enviar mensaje"}
             </button>
 
-            {status === "success" && (
-              <p className="text-sm text-green-400">
-                Mensaje enviado correctamente.
-              </p>
-            )}
+            <div role="status" aria-live="polite">
+              {status === "success" && (
+                <p className="text-sm text-green-400">
+                  Mensaje enviado correctamente.
+                </p>
+              )}
 
-            {status === "error" && (
-              <p className="text-sm text-red-400">
-                Hubo un error al enviar el mensaje.
-              </p>
-            )}
+              {status === "error" && (
+                <p className="text-sm text-red-400">
+                  Hubo un error al enviar el mensaje.
+                </p>
+              )}
+            </div>
           </div>
         </form>
 
-        {/* CONTACTO DIRECTO */}
         <div className="rounded-2xl border border-white/10 bg-white/5 p-6">
-
           <h2 className="text-xl font-semibold text-white">
             Contacto directo
           </h2>
@@ -161,10 +174,8 @@ export default function ContactPage() {
           </p>
 
           <div className="mt-6 grid grid-cols-1 gap-6 sm:grid-cols-3">
-
-            {/* EMAIL */}
             <motion.a
-              href="mailto:shark2150388@gmail.com"
+              href={`mailto:${site.email}`}
               variants={cardVariants}
               initial="hidden"
               whileInView="visible"
@@ -176,19 +187,14 @@ export default function ContactPage() {
                 color="#EA4335"
                 className="transition duration-300 group-hover:scale-110"
               />
-
-              <h3 className="mt-4 font-semibold text-white">
-                Email
-              </h3>
-
-              <p className="mt-2 text-sm text-white/60 break-all">
-                shark2150388@gmail.com
+              <h3 className="mt-4 font-semibold text-white">Email</h3>
+              <p className="mt-2 break-all text-sm text-white/60">
+                {site.email}
               </p>
             </motion.a>
 
-            {/* GITHUB */}
             <a
-              href="https://github.com/Eracres"
+              href={site.github}
               target="_blank"
               rel="noreferrer"
               className="group flex flex-col items-center justify-center rounded-2xl border border-white/10 bg-black/40 p-6 text-center transition duration-300 hover:-translate-y-1 hover:border-purple-500/40 hover:shadow-[0_0_30px_rgba(168,85,247,0.25)]"
@@ -197,19 +203,12 @@ export default function ContactPage() {
                 size={34}
                 className="text-white transition duration-300 group-hover:scale-110"
               />
-
-              <h3 className="mt-4 font-semibold text-white">
-                GitHub
-              </h3>
-
-              <p className="mt-2 text-sm text-white/60">
-                github.com/Eracres
-              </p>
+              <h3 className="mt-4 font-semibold text-white">GitHub</h3>
+              <p className="mt-2 text-sm text-white/60">github.com/Eracres</p>
             </a>
 
-            {/* LINKEDIN */}
             <a
-              href="https://www.linkedin.com/"
+              href={site.linkedin}
               target="_blank"
               rel="noreferrer"
               className="group flex flex-col items-center justify-center rounded-2xl border border-white/10 bg-black/40 p-6 text-center transition duration-300 hover:-translate-y-1 hover:border-purple-500/40 hover:shadow-[0_0_30px_rgba(168,85,247,0.25)]"
@@ -219,18 +218,16 @@ export default function ContactPage() {
                 color="#0A66C2"
                 className="transition duration-300 group-hover:scale-110"
               />
-
-              <h3 className="mt-4 font-semibold text-white">
-                LinkedIn
-              </h3>
-
+              <h3 className="mt-4 font-semibold text-white">LinkedIn</h3>
               <p className="mt-2 text-sm text-white/60">
-                Tu perfil de LinkedIn
+                Perfil de Sergio Cáceres
               </p>
             </a>
-
           </div>
 
+          <div className="mt-6">
+            <CopyEmailButton email={site.email} />
+          </div>
         </div>
       </section>
     </Container>
