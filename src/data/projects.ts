@@ -42,7 +42,7 @@ export const projects: Project[] = [
     ],
     githubUrl: "https://github.com/Eracres/nextjs-task-manager",
     demoUrl: "https://nextjs-task-manager-eight.vercel.app/",
-    image: "/images/projects/task-manager.png",
+    image: "/images/projects/task-manager.svg",
     featured: true,
   },
   {
@@ -84,7 +84,7 @@ export const projects: Project[] = [
     ],
     githubUrl: "https://github.com/Eracres/movie-finder",
     demoUrl: "https://movie-finder-yz9q.vercel.app/",
-    image: "/images/projects/movie-finder.png",
+    image: "/images/projects/movie-finder.svg",
     featured: false,
   },
   {
@@ -124,7 +124,7 @@ export const projects: Project[] = [
       "Evolución de un producto por fases",
     ],
     githubUrl: "https://github.com/Eracres/coci_hub",
-    demoUrl: "https://coci-hub.vercel.app",
+    demoUrl: "https://www.cocihub.com",
     image: "/images/projects/cocihub.svg",
     featured: true,
   },

@@ -6,7 +6,7 @@ import { site } from "@/lib/site";
 import Container from "@/components/Container";
 
 export async function generateStaticParams() {
-  return projects.map((p) => ({ slug: p.slug }));
+  return projects.map((project) => ({ slug: project.slug }));
 }
 
 type Params = Promise<{ slug: string }>;
@@ -17,25 +17,23 @@ export async function generateMetadata({
   params: Params;
 }): Promise<Metadata> {
   const { slug } = await params;
-  const project = projects.find((p) => p.slug === slug);
+  const project = projects.find((item) => item.slug === slug);
 
   if (!project) {
     return {
-      title: "Proyecto no encontrado | Sergio Cáceres",
+      title: "Proyecto no encontrado",
       description: "El proyecto solicitado no existe.",
     };
   }
 
-  const ogImage = `${site.url}${project.image}`;
-
   return {
-    title: `${project.title} | Sergio Cáceres`,
+    title: project.title,
     description: project.description,
     openGraph: {
       title: `${project.title} | Sergio Cáceres`,
       description: project.description,
       url: `${site.url}/projects/${project.slug}`,
-      images: [{ url: ogImage }],
+      images: [{ url: `${site.url}${project.image}` }],
     },
   };
 }
@@ -46,9 +44,15 @@ type Props = {
 
 export default async function ProjectDetailPage({ params }: Props) {
   const { slug } = await params;
+  const project = projects.find((item) => item.slug === slug);
 
-  const project = projects.find((p) => p.slug === slug);
   if (!project) return notFound();
+
+  const detailSections = [
+    { title: "Features", items: project.features },
+    { title: "Retos", items: project.challenges },
+    { title: "Aprendizajes", items: project.learnings },
+  ].filter((section) => section.items.length > 0);
 
   return (
     <Container>
@@ -74,67 +78,54 @@ export default async function ProjectDetailPage({ params }: Props) {
         </p>
       </section>
 
-      <section className="mt-8 flex justify-center">
-        <div className="w-full max-w-4xl overflow-hidden rounded-2xl border border-white/10 bg-white/5">
-          
-        <div className="relative mx-auto aspect-[16/9] max-w-[50%] overflow-hidden rounded-t-2xl">
+      <section className="mt-4">
+        <div className="group relative aspect-[16/10] overflow-hidden rounded-3xl border border-white/10 bg-white/5 shadow-[0_0_45px_rgba(168,85,247,0.14)]">
           <Image
             src={project.image}
             alt={`Imagen del proyecto ${project.title}`}
             fill
-            className="object-cover transition duration-500 group-hover:scale-105"
-            sizes="(max-width: 500px) 75vw, 45vw"
+            priority
+            className="object-cover transition duration-500 group-hover:scale-[1.02]"
+            sizes="(max-width: 1024px) 100vw, 1024px"
           />
+          <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/35 via-transparent to-transparent" />
+        </div>
+      </section>
 
-            <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-black/10 to-transparent" />
+      {project.technologies.length > 0 ? (
+        <section className="mt-10">
+          <h2 className="text-xl font-semibold text-white">Tecnologías</h2>
+
+          <div className="mt-4 flex flex-wrap gap-3">
+            {project.technologies.map((tech) => (
+              <span
+                key={tech}
+                className="rounded-full border border-white/10 bg-white/5 px-4 py-2 text-sm text-white/70 transition hover:border-purple-500/40 hover:text-white"
+              >
+                {tech}
+              </span>
+            ))}
           </div>
+        </section>
+      ) : null}
 
-        </div>
-      </section>
-
-      <section className="mt-10">
-        <h2 className="text-xl font-semibold text-white">Tecnologías</h2>
-
-        <div className="mt-4 flex flex-wrap gap-3">
-          {project.technologies.map((tech) => (
-            <span
-              key={tech}
-              className="rounded-full border border-white/10 bg-white/5 px-4 py-2 text-sm text-white/70 transition hover:border-purple-500/40 hover:text-white"
+      {detailSections.length > 0 ? (
+        <section className="mt-12 grid gap-6 lg:grid-cols-3">
+          {detailSections.map((section) => (
+            <article
+              key={section.title}
+              className="rounded-2xl border border-white/10 bg-white/5 p-6 transition duration-300 hover:border-purple-500/30 hover:shadow-[0_0_25px_rgba(168,85,247,0.15)]"
             >
-              {tech}
-            </span>
+              <h2 className="text-lg font-semibold text-white">{section.title}</h2>
+              <ul className="mt-4 space-y-3 text-sm leading-7 text-white/60">
+                {section.items.map((item) => (
+                  <li key={item}>• {item}</li>
+                ))}
+              </ul>
+            </article>
           ))}
-        </div>
-      </section>
-
-      <section className="mt-12 grid gap-6 lg:grid-cols-3">
-        <div className="rounded-2xl border border-white/10 bg-white/5 p-6 transition duration-300 hover:border-purple-500/30 hover:shadow-[0_0_25px_rgba(168,85,247,0.15)]">
-          <h2 className="text-lg font-semibold text-white">Features</h2>
-          <ul className="mt-4 space-y-3 text-sm leading-7 text-white/60">
-            {project.features.map((feature) => (
-              <li key={feature}>• {feature}</li>
-            ))}
-          </ul>
-        </div>
-
-        <div className="rounded-2xl border border-white/10 bg-white/5 p-6 transition duration-300 hover:border-purple-500/30 hover:shadow-[0_0_25px_rgba(168,85,247,0.15)]">
-          <h2 className="text-lg font-semibold text-white">Retos</h2>
-          <ul className="mt-4 space-y-3 text-sm leading-7 text-white/60">
-            {project.challenges.map((challenge) => (
-              <li key={challenge}>• {challenge}</li>
-            ))}
-          </ul>
-        </div>
-
-        <div className="rounded-2xl border border-white/10 bg-white/5 p-6 transition duration-300 hover:border-purple-500/30 hover:shadow-[0_0_25px_rgba(168,85,247,0.15)]">
-          <h2 className="text-lg font-semibold text-white">Aprendizajes</h2>
-          <ul className="mt-4 space-y-3 text-sm leading-7 text-white/60">
-            {project.learnings.map((learning) => (
-              <li key={learning}>• {learning}</li>
-            ))}
-          </ul>
-        </div>
-      </section>
+        </section>
+      ) : null}
 
       <section className="mt-12 rounded-2xl border border-white/10 bg-white/5 p-6">
         <h2 className="text-xl font-semibold text-white">Enlaces</h2>

@@ -64,7 +64,7 @@ export default function Navbar() {
               href={site.cvPath}
               target="_blank"
               rel="noreferrer"
-              className="rounded-lg bg-white px-3 py-2 text-sm font-medium text-black transition hover:opacity-90"
+              className="rounded-lg border border-white/15 px-3 py-2 text-sm font-medium text-white/90 transition hover:bg-white/10 hover:text-white"
             >
               CV
             </a>
@@ -115,7 +115,7 @@ export default function Navbar() {
                 href={site.cvPath}
                 target="_blank"
                 rel="noreferrer"
-                className="rounded-lg bg-white px-3 py-2 text-sm font-medium text-black transition hover:opacity-90"
+                className="rounded-lg border border-white/15 px-3 py-2 text-sm font-medium text-white/90 transition hover:bg-white/10 hover:text-white"
               >
                 CV
               </a>
