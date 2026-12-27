@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 
 type Tech = {
@@ -41,9 +42,11 @@ export default function FeaturedStack() {
             className="group flex flex-col items-center text-center"
           >
             <div className="gradient-border flex h-24 w-24 items-center justify-center rounded-xl bg-white/5 transition duration-300 group-hover:-translate-y-1 group-hover:scale-110 group-hover:shadow-[0_0_25px_rgba(168,85,247,0.25)]">
-              <img
+              <Image
                 src={tech.icon}
-                alt={tech.name}
+                alt=""
+                width={48}
+                height={48}
                 className="h-12 w-12 object-contain transition duration-300 group-hover:drop-shadow-[0_0_10px_rgba(168,85,247,0.45)]"
               />
             </div>
