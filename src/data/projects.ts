@@ -2,6 +2,47 @@ import type { Project } from "@/types/project";
 
 export const projects: Project[] = [
   {
+    slug: "doom-arena",
+    title: "Doom Arena",
+    description:
+      "SaaS de reservas para una sala gaming y de realidad virtual, con login, roles y base de datos PostgreSQL. Sistema de reservas en desarrollo.",
+    longDescription:
+      "Doom Arena es un SaaS de reservas para una sala gaming / VR con zonas de PC Gaming, consolas, realidad virtual y simuladores. La landing ya está en vivo y la aplicación cuenta con registro e inicio de sesión con Auth.js, roles de cliente y administrador, rutas protegidas y una base de datos Neon PostgreSQL modelada con Drizzle ORM, activada con 10 estaciones y cuentas demo. El siguiente paso del proyecto es completar el flujo de reservas con disponibilidad sin solapes, gestión de mis reservas y panel de administración.",
+    technologies: [
+      "Next.js",
+      "TypeScript",
+      "Tailwind CSS",
+      "Neon PostgreSQL",
+      "Drizzle ORM",
+      "Auth.js",
+    ],
+    features: [
+      "Landing oscura y neón con zonas PC Gaming, consolas, VR y simuladores",
+      "Registro e inicio de sesión con Auth.js",
+      "Roles de cliente y administrador",
+      "Rutas protegidas para cliente y administración",
+      "Base de datos PostgreSQL en Neon con Drizzle ORM",
+      "10 estaciones y cuentas demo listas para probar",
+      "Sistema de reservas y panel admin en desarrollo",
+    ],
+    challenges: [
+      "Modelar usuarios, roles, estaciones, reservas y bloqueos de horario",
+      "Proteger rutas y permisos según el rol de cada usuario",
+      "Cambiar de Supabase a Neon y Auth.js al alcanzar el límite gratuito",
+      "Diseñar la disponibilidad para evitar reservas solapadas",
+    ],
+    learnings: [
+      "Autenticación con credenciales y sesiones JWT en Auth.js",
+      "Modelado relacional y migraciones con Drizzle ORM",
+      "Despliegue fullstack en Vercel conectado a Neon",
+      "Construcción de un SaaS por fases, de la landing al producto",
+    ],
+    githubUrl: "https://github.com/Eracres/doom-arena",
+    demoUrl: "https://doom-arena.vercel.app",
+    image: "/images/projects/doom-arena.svg",
+    featured: true,
+  },
+  {
     slug: "task-manager-pro",
     title: "Task Manager Pro",
     description:
