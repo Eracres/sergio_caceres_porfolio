@@ -89,6 +89,52 @@ export const projects: Project[] = [
     featured: true,
   },
   {
+    slug: "questboard",
+    title: "QuestBoard",
+    description:
+      "Tablero colaborativo de misiones friki: tus tareas son misiones y tu equipo una party, con XP, logros y sincronización entre pestañas.",
+    longDescription:
+      "QuestBoard es un tablero colaborativo de misiones en producción con temática de rol: las tareas se organizan en las columnas Taberna, En aventura y Botín conseguido, con drag and drop accesible también por teclado. Cada misión tiene clase (combate, exploración, diplomacia, artesanía, magia o suministros), prioridad, fecha límite con avisos de vencimiento, dificultad, XP y aventurero asignado. Incluye buscador y filtros, estadísticas del gremio con ranking de la party, 9 logros desbloqueables, comentarios por misión, crónica de actividad y exportar/importar el tablero en JSON. La demo pública funciona sin registro ni coste guardando el estado en el navegador y sincronizándolo en tiempo real entre pestañas con BroadcastChannel, con la arquitectura documentada para tiempo real real con websockets. El proyecto incluye SEO y una suite de 17 tests.",
+    technologies: [
+      "Next.js",
+      "TypeScript",
+      "Tailwind CSS",
+      "localStorage",
+      "BroadcastChannel",
+    ],
+    features: [
+      "Columnas Taberna, En aventura y Botín conseguido",
+      "Drag and drop accesible con ratón y teclado",
+      "Misiones con clase, prioridad, fecha límite, dificultad y XP",
+      "Aventureros asignados con niveles según el botín",
+      "Buscador y filtros por aventurero, clase, dificultad y prioridad",
+      "Estadísticas del gremio, racha y ranking de la party",
+      "9 logros desbloqueables registrados en la crónica",
+      "Comentarios por misión y crónica de actividad",
+      "Exportar/importar el tablero en JSON y compartir resumen",
+      "Sincronización en tiempo real entre pestañas sin registro ni coste",
+      "SEO, Open Graph, sitemap y suite de 17 tests",
+    ],
+    challenges: [
+      "Drag and drop accesible sin perder la alternativa por teclado",
+      "Ordenar misiones por prioridad y fecha límite con avisos de vencimiento",
+      "Calcular XP, niveles, rachas y logros de forma consistente",
+      "Sincronizar el estado entre pestañas sin servidor",
+      "Exportar e importar el tablero validando y migrando estados antiguos",
+    ],
+    learnings: [
+      "Diseño de una experiencia gamificada con XP, niveles y logros",
+      "Sincronización entre pestañas con BroadcastChannel y eventos storage",
+      "Persistencia, validación y migración de estado en localStorage",
+      "Filtros y estadísticas derivados de un único estado",
+      "Tests de lógica de filtros, vencimientos, logros y export/import",
+    ],
+    githubUrl: "https://github.com/Eracres/questboard",
+    demoUrl: "https://questboard-rho.vercel.app",
+    image: "/images/projects/questboard.svg",
+    featured: true,
+  },
+  {
     slug: "task-manager-pro",
     title: "Task Manager Pro",
     description:

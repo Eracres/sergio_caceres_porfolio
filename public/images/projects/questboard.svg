@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="750" viewBox="0 0 1200 750" role="img" aria-labelledby="title desc">
+  <title id="title">QuestBoard</title>
+  <desc id="desc">Tablero colaborativo de misiones friki oscuro y neón: columnas Taberna, En aventura y Botín conseguido, con XP, logros y party.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#070312"/>
+      <stop offset="0.55" stop-color="#1e0a3c"/>
+      <stop offset="1" stop-color="#4c1d95"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#22d3ee"/>
+      <stop offset="0.55" stop-color="#a855f7"/>
+      <stop offset="1" stop-color="#ec4899"/>
+    </linearGradient>
+    <linearGradient id="card" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.13"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0.04"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="750" fill="url(#bg)"/>
+  <circle cx="1080" cy="40" r="260" fill="#a855f7" opacity="0.25"/>
+  <circle cx="60" cy="720" r="240" fill="#22d3ee" opacity="0.16"/>
+  <path d="M0 620 L1200 500 L1200 750 L0 750 Z" fill="#ec4899" opacity="0.07"/>
+  <rect x="90" y="82" width="1020" height="586" rx="34" fill="#0b0716" opacity="0.88"/>
+  <rect x="90" y="82" width="1020" height="586" rx="34" fill="none" stroke="#ffffff" stroke-opacity="0.14"/>
+  <circle cx="145" cy="132" r="11" fill="#f87171"/>
+  <circle cx="182" cy="132" r="11" fill="#facc15"/>
+  <circle cx="219" cy="132" r="11" fill="#4ade80"/>
+  <text x="145" y="222" font-family="Arial, Helvetica, sans-serif" font-size="62" font-weight="800" fill="#ffffff">QUESTBOARD</text>
+  <rect x="148" y="242" width="330" height="7" rx="3.5" fill="url(#accent)"/>
+  <text x="148" y="292" font-family="Arial, Helvetica, sans-serif" font-size="27" fill="#c4b5fd">Tus tareas son misiones. Tu equipo, una party.</text>
+
+  <g font-family="Arial, Helvetica, sans-serif">
+    <rect x="145" y="330" width="290" height="240" rx="24" fill="url(#card)" stroke="#22d3ee" stroke-opacity="0.55"/>
+    <text x="175" y="378" font-size="25" font-weight="700" fill="#ffffff">🍺 Taberna</text>
+    <rect x="170" y="400" width="240" height="62" rx="14" fill="#ffffff" fill-opacity="0.08" stroke="#22d3ee" stroke-opacity="0.4"/>
+    <text x="190" y="438" font-size="21" fill="#e9d5ff">⚔️ Derrotar al bug</text>
+    <rect x="170" y="478" width="240" height="62" rx="14" fill="#ffffff" fill-opacity="0.08" stroke="#22d3ee" stroke-opacity="0.4"/>
+    <text x="190" y="516" font-size="21" fill="#e9d5ff">🗺️ Explorar la API</text>
+
+    <rect x="455" y="330" width="290" height="240" rx="24" fill="url(#card)" stroke="#a855f7" stroke-opacity="0.6"/>
+    <text x="485" y="378" font-size="25" font-weight="700" fill="#ffffff">⚔️ En aventura</text>
+    <rect x="480" y="400" width="240" height="62" rx="14" fill="#ffffff" fill-opacity="0.08" stroke="#a855f7" stroke-opacity="0.45"/>
+    <text x="500" y="438" font-size="21" fill="#e9d5ff">🔮 Hechizo de deploy</text>
+    <rect x="480" y="478" width="240" height="62" rx="14" fill="#ffffff" fill-opacity="0.08" stroke="#a855f7" stroke-opacity="0.45"/>
+    <text x="500" y="516" font-size="21" fill="#e9d5ff">🔨 Forjar la UI</text>
+
+    <rect x="765" y="330" width="290" height="240" rx="24" fill="url(#card)" stroke="#ec4899" stroke-opacity="0.55"/>
+    <text x="795" y="378" font-size="25" font-weight="700" fill="#ffffff">🏆 Botín conseguido</text>
+    <rect x="790" y="400" width="240" height="62" rx="14" fill="#ffffff" fill-opacity="0.08" stroke="#ec4899" stroke-opacity="0.4"/>
+    <text x="810" y="438" font-size="21" fill="#e9d5ff">🐉 Matadragones</text>
+    <rect x="790" y="478" width="240" height="62" rx="14" fill="#ffffff" fill-opacity="0.08" stroke="#ec4899" stroke-opacity="0.4"/>
+    <text x="810" y="516" font-size="21" fill="#e9d5ff">⭐ +120 XP · Nivel 5</text>
+  </g>
+
+  <g font-family="Arial, Helvetica, sans-serif" font-size="22" fill="#c4b5fd">
+    <text x="145" y="630">Drag &amp; drop accesible · Logros · Ranking de la party · Sync entre pestañas</text>
+  </g>
+</svg>
