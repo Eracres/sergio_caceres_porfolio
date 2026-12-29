@@ -45,6 +45,50 @@ export const projects: Project[] = [
     featured: true,
   },
   {
+    slug: "gastromind",
+    title: "GastroMind",
+    description:
+      "Asistente de cocina con IA «misión nevera»: marcas los ingredientes que tienes y propone recetas con guía paso a paso y temporizadores.",
+    longDescription:
+      "GastroMind es un asistente de cocina con IA en producción pensado como una «misión nevera»: eliges los ingredientes que tienes en casa y la aplicación propone recetas que puedes cocinar, indicando qué te falta. Incluye un catálogo de 31 ingredientes con buscador, 20 recetas, filtros por tiempo, dificultad, tipo de comida y preferencias, lista de la compra para copiar o compartir, favoritos e historial guardados en el navegador y un modo cocina paso a paso con temporizadores funcionales. La demo pública funciona sin coste ni clave de IA gracias a un motor local de recetas, con la arquitectura preparada para conectar IA real de forma opcional. El proyecto incluye SEO y una suite de 12 tests.",
+    technologies: [
+      "Next.js",
+      "TypeScript",
+      "Tailwind CSS",
+      "localStorage",
+      "Web Share API",
+    ],
+    features: [
+      "Misión nevera: recetas según los ingredientes que tienes",
+      "Catálogo de 31 ingredientes por categorías con buscador",
+      "20 recetas con coincidencias e ingredientes que faltan",
+      "Filtros por tiempo, dificultad, tipo de comida y preferencias",
+      "Lista de la compra para copiar o compartir",
+      "Favoritos, historial e ingredientes guardados en localStorage",
+      "Modo cocina paso a paso con temporizadores funcionales",
+      "Demo pública sin coste ni clave de IA, arquitectura lista para IA opcional",
+      "SEO, Open Graph, sitemap y suite de 12 tests",
+    ],
+    challenges: [
+      "Puntuar recetas según ingredientes disponibles y faltantes",
+      "Combinar filtros de tiempo, dificultad y preferencias sin vaciar resultados",
+      "Persistir favoritos, historial y selección en localStorage",
+      "Temporizadores por paso con pausa, reinicio y aviso al terminar",
+      "Demo siempre funcional sin depender de una clave de IA de pago",
+    ],
+    learnings: [
+      "Motor de recomendación local con reglas y puntuación",
+      "Diseño de una experiencia guiada paso a paso",
+      "Persistencia y recuperación de estado en el navegador",
+      "Arquitectura preparada para IA real con fallback local",
+      "Tests de lógica de filtros, compra, favoritos e historial",
+    ],
+    githubUrl: "https://github.com/Eracres/gastromind",
+    demoUrl: "https://gastromind.vercel.app",
+    image: "/images/projects/gastromind.svg",
+    featured: true,
+  },
+  {
     slug: "task-manager-pro",
     title: "Task Manager Pro",
     description:
