@@ -1,59 +1,56 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="750" viewBox="0 0 1200 750" role="img" aria-labelledby="title desc">
   <title id="title">GastroMind</title>
-  <desc id="desc">Asistente de cocina con IA oscuro y neón: misión nevera con ingredientes, recetas, lista de la compra y temporizadores.</desc>
+  <desc id="desc">Cocina cálida con campana de servir, ingredientes frescos y tarjeta de receta.</desc>
   <defs>
-    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#070312"/>
-      <stop offset="0.55" stop-color="#1e0a3c"/>
-      <stop offset="1" stop-color="#4c1d95"/>
+    <linearGradient id="warm" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#1c1410"/><stop offset="0.55" stop-color="#2a1a10"/><stop offset="1" stop-color="#14231a"/>
     </linearGradient>
-    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0" stop-color="#22d3ee"/>
-      <stop offset="0.55" stop-color="#a855f7"/>
-      <stop offset="1" stop-color="#ec4899"/>
-    </linearGradient>
-    <linearGradient id="card" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#ffffff" stop-opacity="0.13"/>
-      <stop offset="1" stop-color="#ffffff" stop-opacity="0.04"/>
-    </linearGradient>
+    <radialGradient id="lamp" cx="0.72" cy="0.18" r="0.6">
+      <stop offset="0" stop-color="#fb923c" stop-opacity="0.38"/><stop offset="1" stop-color="#fb923c" stop-opacity="0"/>
+    </radialGradient>
   </defs>
-  <rect width="1200" height="750" fill="url(#bg)"/>
-  <circle cx="1080" cy="40" r="260" fill="#a855f7" opacity="0.25"/>
-  <circle cx="60" cy="720" r="240" fill="#22d3ee" opacity="0.16"/>
-  <path d="M0 620 L1200 500 L1200 750 L0 750 Z" fill="#ec4899" opacity="0.07"/>
-  <rect x="90" y="82" width="1020" height="586" rx="34" fill="#0b0716" opacity="0.88"/>
-  <rect x="90" y="82" width="1020" height="586" rx="34" fill="none" stroke="#ffffff" stroke-opacity="0.14"/>
-  <circle cx="145" cy="132" r="11" fill="#f87171"/>
-  <circle cx="182" cy="132" r="11" fill="#facc15"/>
-  <circle cx="219" cy="132" r="11" fill="#4ade80"/>
-  <text x="145" y="222" font-family="Arial, Helvetica, sans-serif" font-size="62" font-weight="800" fill="#ffffff">GASTROMIND</text>
-  <rect x="148" y="242" width="330" height="7" rx="3.5" fill="url(#accent)"/>
-  <text x="148" y="292" font-family="Arial, Helvetica, sans-serif" font-size="27" fill="#c4b5fd">Misión nevera: cocina con lo que tienes</text>
-
-  <g font-family="Arial, Helvetica, sans-serif">
-    <rect x="145" y="340" width="205" height="190" rx="24" fill="url(#card)" stroke="#22d3ee" stroke-opacity="0.55"/>
-    <rect x="205" y="372" width="85" height="108" rx="12" fill="none" stroke="#22d3ee" stroke-width="7"/>
-    <path d="M205 408 H290 M272 386 V398 M272 420 V448" stroke="#22d3ee" stroke-width="6" stroke-linecap="round"/>
-    <text x="247" y="512" text-anchor="middle" font-size="24" font-weight="700" fill="#ffffff">Ingredientes</text>
-
-    <rect x="380" y="340" width="205" height="190" rx="24" fill="url(#card)" stroke="#a855f7" stroke-opacity="0.6"/>
-    <path d="M425 462 a58 58 0 0 1 115 0z" fill="none" stroke="#c084fc" stroke-width="7" stroke-linejoin="round"/>
-    <path d="M412 462 H553 M482 392 v-14 M462 378 h40" stroke="#c084fc" stroke-width="7" stroke-linecap="round"/>
-    <path d="M452 372 q-10-16 4-28 M512 372 q-10-16 4-28" fill="none" stroke="#ec4899" stroke-width="6" stroke-linecap="round"/>
-    <text x="482" y="512" text-anchor="middle" font-size="24" font-weight="700" fill="#ffffff">Recetas</text>
-
-    <rect x="615" y="340" width="205" height="190" rx="24" fill="url(#card)" stroke="#ec4899" stroke-opacity="0.6"/>
-    <path d="M670 390 h28 l18 72 h72 l16-52 H700" fill="none" stroke="#f472b6" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
-    <circle cx="722" cy="486" r="8" fill="#22d3ee"/>
-    <circle cx="782" cy="486" r="8" fill="#22d3ee"/>
-    <text x="717" y="512" text-anchor="middle" font-size="24" font-weight="700" fill="#ffffff">Compra</text>
-
-    <rect x="850" y="340" width="205" height="190" rx="24" fill="url(#card)" stroke="#facc15" stroke-opacity="0.55"/>
-    <circle cx="952" cy="430" r="52" fill="none" stroke="#facc15" stroke-width="8"/>
-    <path d="M952 430 V398 M952 430 L978 446 M928 368 h48" stroke="#facc15" stroke-width="7" stroke-linecap="round"/>
-    <text x="952" y="512" text-anchor="middle" font-size="24" font-weight="700" fill="#ffffff">Temporizadores</text>
+  <rect width="1200" height="750" fill="url(#warm)"/>
+  <rect width="1200" height="750" fill="url(#lamp)"/>
+  <!-- azulejos cocina -->
+  <g stroke="#ffffff" stroke-opacity="0.05" stroke-width="2">
+    <path d="M0 120 H1200 M0 240 H1200 M0 360 H1200 M150 0 V480 M350 0 V480 M550 0 V480 M750 0 V480 M950 0 V480"/>
   </g>
-
-  <rect x="145" y="572" width="910" height="48" rx="24" fill="url(#accent)" opacity="0.92"/>
-  <text x="600" y="604" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="700" fill="#ffffff">Next.js · TypeScript · IA opcional</text>
+  <!-- encimera -->
+  <rect y="540" width="1200" height="210" fill="#241610"/>
+  <rect y="540" width="1200" height="10" fill="#f59e0b" opacity="0.75"/>
+  <!-- título -->
+  <text x="90" y="150" font-family="Georgia, serif" font-size="92" font-weight="700" fill="#fff7ed">GastroMind</text>
+  <path d="M94 182 Q300 205 520 180" fill="none" stroke="#84cc16" stroke-width="7" stroke-linecap="round"/>
+  <text x="94" y="242" font-family="Georgia, serif" font-style="italic" font-size="36" fill="#fed7aa">Misión nevera: cocina con lo que tienes</text>
+  <!-- tarjeta receta -->
+  <g transform="rotate(-3 300 420)">
+    <rect x="90" y="300" width="420" height="250" rx="18" fill="#fff7ed"/>
+    <rect x="90" y="300" width="420" height="58" rx="18" fill="#65a30d"/>
+    <text x="122" y="340" font-family="Arial, sans-serif" font-size="28" font-weight="700" fill="#ffffff">RECETA DE HOY</text>
+    <g font-family="Arial, sans-serif" font-size="27" fill="#44403c">
+      <text x="122" y="408">🥚 Huevos · 🍅 Tomate</text>
+      <text x="122" y="456">🧀 Queso · 🌿 Albahaca</text>
+      <text x="122" y="504">⏱ 15 min · Fácil</text>
+    </g>
+  </g>
+  <!-- campana -->
+  <g transform="translate(850 430)">
+    <path d="M-230 90 A230 190 0 0 1 230 90 Z" fill="#e7e5e4"/>
+    <path d="M-230 90 A230 190 0 0 1 60 -88 L60 90 Z" fill="#f5f5f4" opacity="0.65"/>
+    <rect x="-270" y="90" width="540" height="26" rx="13" fill="#d6d3d1"/>
+    <circle cx="0" cy="-118" r="26" fill="#f59e0b"/>
+    <rect x="-12" y="-104" width="24" height="30" fill="#b45309"/>
+    <path d="M-90 -170 q22 -34 0 -66 M0 -180 q22 -34 0 -66 M90 -170 q22 -34 0 -66" fill="none" stroke="#fdba74" stroke-width="9" stroke-linecap="round" opacity="0.9"/>
+  </g>
+  <!-- ingredientes -->
+  <g>
+    <circle cx="640" cy="600" r="46" fill="#dc2626"/><path d="M640 556 q10 -24 34 -26 q-4 24 -28 32" fill="#65a30d"/>
+    <ellipse cx="760" cy="612" rx="42" ry="54" fill="#fff7ed"/><circle cx="760" cy="622" r="20" fill="#f59e0b"/>
+    <path d="M1030 560 q70 18 62 78 q-66 8 -88 -44 q-4 -26 26 -34Z" fill="#84cc16"/>
+    <path d="M1044 574 q28 30 34 58" fill="none" stroke="#3f6212" stroke-width="5"/>
+  </g>
+  <g font-family="Arial, sans-serif" font-size="25" font-weight="700">
+    <rect x="90" y="648" width="1020" height="56" rx="28" fill="#1a2e1a" stroke="#65a30d" stroke-width="3"/>
+    <text x="600" y="685" text-anchor="middle" fill="#d9f99d">Ingredientes → Recetas → Lista de la compra → Temporizadores</text>
+  </g>
 </svg>
